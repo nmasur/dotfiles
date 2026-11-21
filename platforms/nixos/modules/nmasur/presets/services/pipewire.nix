@@ -27,7 +27,6 @@ in
     # These aren't necessary, but helpful for the user
     environment.systemPackages = with pkgs; [
       pamixer # Audio control
-      nmasur.volnoti # Volume notifications
     ];
   };
 }

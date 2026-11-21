@@ -359,3 +359,11 @@
 - Added `photosLocal = "photos-local.masu.rs"` hostname in `flake.nix` and configured Immich (`platforms/nixos/modules/nmasur/presets/services/immich/immich.nix`) to serve both `photos.masu.rs` and `photos-local.masu.rs` through Caddy with automatic ACME DNS-01 TLS certificates.
 - Added `nmasur.presets.services.cloudflare.dnsRecords` option and `cloudflare-dns-records` systemd service in `platforms/nixos/modules/nmasur/presets/services/cloudflare/cloudflare.nix` to manage static non-proxied Cloudflare A records, pointing `photos-local.masu.rs` to `192.168.1.218`.
 
+
+## 2026-11-21
+
+- Removed `nmasur.volnoti` from `environment.systemPackages` in the NixOS
+  `pipewire` preset. The earlier fix only disabled the home-manager
+  `volnoti` service, but this preset still installed the package system-wide,
+  so `gtk2` was still being evaluated (via `man-paths`) and the flake.lock
+  update check kept failing on `nixosConfigurations.staff`.
