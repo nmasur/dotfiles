@@ -79,6 +79,18 @@ let
     ];
   };
 
+  chardet5 = python313Packages.buildPythonPackage rec {
+    pname = "chardet";
+    version = "5.2.0";
+    pyproject = true;
+    src = fetchPypi {
+      inherit pname version;
+      hash = "sha256-Gztv9HmoxBS8P6LAhSmVaVxKAm3NbQYzst0JLKOcHPc=";
+    };
+    build-system = [ python313Packages.setuptools ];
+    doCheck = false;
+  };
+
   pythonPkg = python313.override {
     self = python313;
     packageOverrides = pyfinal: pyprev: {
@@ -92,7 +104,11 @@ let
       # clevercsv's test_encoding_chardet is nondeterministic (chardet
       # returns None instead of ISO-8859-1/KOI8-R on some platforms),
       # breaking the build. Skip its test suite.
-      clevercsv = pyprev.clevercsv.overridePythonAttrs (_old: {
+      # nixpkgs marks clevercsv as broken with chardet >= 6, so build it
+      # against chardet 5 (scoped to clevercsv: overriding chardet for the
+      # whole set changes django's inputs and duplicates it in the env).
+      # Drop once clevercsv supports chardet 6.
+      clevercsv = (pyprev.clevercsv.override { chardet = chardet5; }).overridePythonAttrs (_old: {
         doCheck = false;
         doInstallCheck = false;
       });
