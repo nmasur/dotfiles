@@ -1,7 +1,8 @@
 # Fix: Volnoti error: 'volnoti' has been removed due to lack of maintenance upstream.
+# Disabled (returns null) because gtk2 is marked broken in nixpkgs and will be removed before NixOS 27.05.
 
 { pkgs, lib, ... }:
-if !pkgs.stdenv.hostPlatform.isLinux then
+if true || !pkgs.stdenv.hostPlatform.isLinux then
   null
 else
 pkgs.stdenv.mkDerivation {

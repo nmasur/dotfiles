@@ -412,3 +412,18 @@
   apps (including `mpv.app`) invisible to Spotlight, the macOS 27 Applications
   list, and Finder's "Open With". `copyApps` rsyncs real `.app` bundles with
   current timestamps into `~/Applications/Home Manager Apps`.
+
+## 2026-12-12
+
+- Disabled `pkgs/applications/misc/volnoti/package.nix` in the overlay (returns
+  `null`) so it is not exported under `packages.<system>.volnoti`. Even after
+  disabling `volnoti` in `linux-gui` and removing it from `pipewire`, `nix flake
+  check` still evaluated all packages in `pkgs.nmasur` and failed on `gtk2`.
+- Added `"keybase-gui-6.6.3"` to `config.permittedInsecurePackages` in
+  `lib/default.nix` so updated `nixpkgs` evaluates `staff`/`tempest` image
+  generators and `homeConfigurations`.
+- Fixed `flame-qcow` and `flame-aws` image generators (`lib/default.nix` and
+  `platforms/generators/aws/default.nix`) by forcing `fileSystems."/".device`
+  for `qcow-efi` (due to `disko` no longer using `mkDefault`) and forcing
+  `boot.loader.grub.efiInstallAsRemovable = false` when `efiSupport` is forced
+  off for AWS images.

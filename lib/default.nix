@@ -108,6 +108,7 @@ lib
         # the runtime closure. Remove once nixpkgs bumps it.
         "pnpm-9.15.9"
         "keybase-gui-6.5.1"
+        "keybase-gui-6.6.3"
       ];
       config.allowUnfree = true;
     }
@@ -204,6 +205,7 @@ lib
     qcow-efi = {
       nmasur.profiles.wsl.enable = lib.mkForce false;
       boot.loader.grub.enable = lib.mkForce false;
+      fileSystems."/".device = lib.mkForce "/dev/disk/by-label/nixos";
       fileSystems."/boot".device = lib.mkForce "/dev/disk/by-label/ESP";
     };
   };

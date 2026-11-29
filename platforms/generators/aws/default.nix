@@ -28,5 +28,6 @@ in
     services.udisks2.enable = lib.mkForce false; # Off by default already; conflicts with gvfs for nautilus
     boot.loader.grub.device = lib.mkForce "/dev/xvda"; # Default, conflicts with tempest
     boot.loader.grub.efiSupport = lib.mkForce false; # Default, conflicts with tempest
+    boot.loader.grub.efiInstallAsRemovable = lib.mkForce false; # Conflicts with flame when efiSupport is false
   };
 }
