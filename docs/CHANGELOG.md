@@ -376,3 +376,7 @@
   to `clevercsv`: replacing `chardet` for the whole set changes `django`'s
   inputs and puts two `django`s in the env. Remove once clevercsv supports
   chardet 6.
+- Removed the `chardet5` workaround for `clevercsv` in `pkgs/mathesar/package.nix`.
+  nixpkgs now builds `clevercsv` against `chardet_5` itself, so our
+  `.override { chardet = ... }` failed the flake check with "called with
+  unexpected argument 'chardet'". Only the `doCheck = false` override remains.
