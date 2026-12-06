@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   lib,
   ...
 }:
@@ -14,10 +13,6 @@ in
   options.nmasur.presets.services.menubar.enable = lib.mkEnableOption "macOS menubar settings";
 
   config = lib.mkIf cfg.enable {
-
-    home.packages = [
-      pkgs.ice-bar # Menu bar hiding
-    ];
 
     targets.darwin.defaults = {
       NSGlobalDomain = {

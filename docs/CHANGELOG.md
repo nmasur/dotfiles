@@ -395,3 +395,9 @@
   (no profile migration). The Dock (home-manager and nix-darwin modules) and the
   Hammerspoon launcher now open `/Applications/Firefox.app` instead of
   `pkgs.firefox-unwrapped`. Linux still uses `pkgs.firefox`.
+- Removed `pkgs.ice-bar` from
+  `platforms/home-manager/modules/nmasur/presets/services/menubar.nix`.
+  macOS 27 rebuilt the menu bar around `MenuBarAgent` (`NSSceneStatusItem`)
+  without per-item `CGWindow` entries, breaking Ice 0.11.12 (missing control
+  item for hidden section, unresponsive controls, and empty icon list). Relying
+  on macOS 27's built-in menu bar hiding instead.
