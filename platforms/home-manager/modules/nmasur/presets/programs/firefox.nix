@@ -23,7 +23,13 @@ in
 
     programs.firefox = {
       enable = true;
-      package = pkgs.firefox;
+      # On macOS, Firefox comes from the Homebrew cask (presets/programs/homebrew.nix).
+      # macOS 27 App Data Protection only lets the Mozilla-signed
+      # org.mozilla.firefox bundle read "Library/Application Support/Firefox";
+      # the nixpkgs build is org.nixos.firefox with an ad-hoc signature, so it
+      # is denied and loops on the profile chooser. With package = null, Home
+      # Manager still manages profiles.ini, user.js, extensions and CSS.
+      package = if pkgs.stdenv.hostPlatform.isDarwin then null else pkgs.firefox;
       # Use appropriate default path depending on the OS
       configPath = if pkgs.stdenv.hostPlatform.isDarwin then "Library/Application Support/Firefox" else ".mozilla/firefox";
       profiles.default = {

@@ -34,7 +34,7 @@ in
       pkgs.replaceVars ./Spoons/Launcher.spoon/init.lua
         {
           discord = "Discord.app";
-          firefox = "${pkgs.firefox-unwrapped}/Applications/Firefox.app";
+          firefox = "/Applications/Firefox.app";
           ghostty = "${pkgs.ghostty-bin}/Applications/Ghostty.app";
           obsidian = "${pkgs.obsidian}/Applications/Obsidian.app";
           slack = "${pkgs.slack}/Applications/Slack.app";

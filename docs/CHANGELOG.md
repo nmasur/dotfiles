@@ -380,3 +380,18 @@
   nixpkgs now builds `clevercsv` against `chardet_5` itself, so our
   `.override { chardet = ... }` failed the flake check with "called with
   unexpected argument 'chardet'". Only the `doCheck = false` override remains.
+
+## 2026-12-06
+
+- Firefox on macOS now comes from the Homebrew cask (`cask "firefox"`)
+  instead of nixpkgs. macOS 27 App Data Protection
+  (`kTCCServiceSystemPolicyAppDataDetailed`) only lets the Mozilla-signed
+  `org.mozilla.firefox` bundle access `~/Library/Application Support/Firefox`.
+  The nixpkgs build is `org.nixos.firefox` with an ad-hoc signature, so it got
+  `EPERM` on its profile and looped on the profile chooser. On Darwin,
+  `programs.firefox.package` is now `null`, so Home Manager still manages
+  `profiles.ini`, `user.js`, extensions and the CSS files without touching the
+  app bundle, and `configPath` stays at `Library/Application Support/Firefox`
+  (no profile migration). The Dock (home-manager and nix-darwin modules) and the
+  Hammerspoon launcher now open `/Applications/Firefox.app` instead of
+  `pkgs.firefox-unwrapped`. Linux still uses `pkgs.firefox`.

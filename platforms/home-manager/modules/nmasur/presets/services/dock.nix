@@ -54,7 +54,8 @@ in
           "/System/Applications/Reminders.app"
           "/System/Applications/Calendar.app"
           "/Applications/Claude.app"
-          "${pkgs.firefox-unwrapped}/Applications/Firefox.app"
+          # Firefox comes from Homebrew (Mozilla-signed); see presets/programs/firefox.nix.
+          "/Applications/Firefox.app"
           "/System/Applications/Messages.app"
           "/System/Applications/Preview.app"
           "/System/Applications/Mail.app"
