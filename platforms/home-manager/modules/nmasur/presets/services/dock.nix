@@ -57,7 +57,6 @@ in
           # Firefox comes from Homebrew (Mozilla-signed); see presets/programs/firefox.nix.
           "/Applications/Firefox.app"
           "/System/Applications/Messages.app"
-          "/System/Applications/Preview.app"
           "/System/Applications/Mail.app"
           "/Applications/zoom.us.app"
           "${config.programs.ghostty.package}/Applications/Ghostty.app"
