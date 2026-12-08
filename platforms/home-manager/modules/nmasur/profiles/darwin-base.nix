@@ -35,6 +35,13 @@ in
     };
 
     home.homeDirectory = lib.mkForce "/Users/${config.home.username}";
+
+    # Copy .app bundles into ~/Applications/Home Manager Apps instead of
+    # symlinking into /nix/store (the legacy default for home.stateVersion < 25.11).
+    # Spotlight/Applications don't index /nix/store symlinks and macOS 26.3+/27
+    # rejects bundles with epoch mtime=1.
+    targets.darwin.linkApps.enable = false;
+    targets.darwin.copyApps.enable = true;
   };
 
   # Fix for: 'Error: HOME is set to "/var/root" but we expect "/var/empty"'

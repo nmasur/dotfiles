@@ -401,3 +401,14 @@
   without per-item `CGWindow` entries, breaking Ice 0.11.12 (missing control
   item for hidden section, unresponsive controls, and empty icon list). Relying
   on macOS 27's built-in menu bar hiding instead.
+
+## 2026-12-08
+
+- Switched macOS Home Manager app installation from `targets.darwin.linkApps`
+  to `targets.darwin.copyApps` in
+  `platforms/home-manager/modules/nmasur/profiles/darwin-base.nix`. Because
+  `lookingglass` has `home.stateVersion = "23.05"`, Home Manager defaulted to
+  symlinking `~/Applications/Home Manager Apps` into `/nix/store`, leaving GUI
+  apps (including `mpv.app`) invisible to Spotlight, the macOS 27 Applications
+  list, and Finder's "Open With". `copyApps` rsyncs real `.app` bundles with
+  current timestamps into `~/Applications/Home Manager Apps`.
