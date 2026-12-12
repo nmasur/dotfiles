@@ -434,3 +434,18 @@
   for `qcow-efi` (due to `disko` no longer using `mkDefault`) and forcing
   `boot.loader.grub.efiInstallAsRemovable = false` when `efiSupport` is forced
   off for AWS images.
+
+- Added `nmasur.presets.programs.rex` (home-manager) which enables
+  `programs.rex` from the Rex flake's home-manager module, and turned it on in
+  the `darwin-base` profile. Only `programs.rex` is enabled on macOS; the Rex
+  app runs the server there and `services.rex` stops the build with an error.
+- Added the `rex-app@snapshot` Homebrew cask to the `homebrew` preset. The Nix
+  package only ships the `rex` CLI; the macOS app (which runs the server) is
+  distributed as a cask. The snapshot cask (1.0.1) matches the Nix CLI version
+  and conflicts with the stable `rex-app` cask (1.0.0).
+- Replaced home-manager's zellij fish auto-start (`enableFishIntegration`) with
+  an equivalent `programs.fish.interactiveShellInit` in the `zellij` preset that
+  is skipped when `TERM=xterm-rex`. Rex is itself a multiplexer, and the nested
+  auto-start failed with "Please specify the session to attach to". Ghostty
+  still launches zellij via `initial-command`, and bash/zsh integration is
+  unchanged.

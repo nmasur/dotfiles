@@ -112,6 +112,15 @@ in
       };
     };
 
+    # Same as the home-manager fish integration, but skipped inside Rex
+    # (TERM=xterm-rex), which is already a multiplexer; nesting zellij in it
+    # just fails with "Please specify the session to attach to".
+    programs.fish.interactiveShellInit = lib.mkIf config.programs.zellij.enable ''
+      if test "$TERM" != "dumb"; and test "$TERM" != "xterm-rex"
+          eval (${lib.getExe config.programs.zellij.finalPackage} setup --generate-auto-start fish | string collect)
+      end
+    '';
+
     # Launch through the fd-limit wrapper; see zellij-high-nofile above.
     programs.ghostty.settings.initial-command = lib.getExe zellij-high-nofile;
 
@@ -144,7 +153,8 @@ in
 
       # Auto start on shell init
       enableBashIntegration = true;
-      enableFishIntegration = true;
+      # Fish auto-start is done manually below so it can be skipped in Rex.
+      enableFishIntegration = false;
       enableZshIntegration = true;
       attachExistingSession = true;
       exitShellOnExit = true;

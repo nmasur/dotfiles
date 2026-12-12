@@ -30,6 +30,7 @@ in
       cask "discord" # nixpkgs bundle breaks its notarization seal on macOS 26+
       cask "firefox" # macOS 27 only lets Mozilla-signed Firefox read its data dir
       cask "vorssaint" # Customizations and automations for macOS
+      cask "rex-app@snapshot" # Rex terminal multiplexer app; runs the server on macOS (matches Nix CLI 1.0.1)
 
       # Mac App Store apps (requires 'mas' CLI, optional)
       # mas "Tailscale", id: 1475387142

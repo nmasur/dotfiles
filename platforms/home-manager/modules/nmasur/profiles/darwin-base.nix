@@ -31,6 +31,7 @@ in
         nixpkgs-darwin.enable = lib.mkDefault true;
         mpv.enable = lib.mkDefault true;
         noti.enable = lib.mkDefault true;
+        rex.enable = lib.mkDefault true;
       };
     };
 
