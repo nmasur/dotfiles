@@ -84,7 +84,6 @@ in
     # Adjust SSH config to allow access from Cloudflare's certificate
     services.openssh.settings = {
       TrustedUserCAKeys = "/etc/ssh/ca.pub";
-      Macs = [ "hmac-sha2-512" ]; # Fix for failure to find matching mac
     };
 
     # Create credentials file for Cloudflare
