@@ -119,7 +119,7 @@ lib
   homeModule = {
     home-manager = {
       # Include home-manager config in NixOS
-      sharedModules = nixFiles ../platforms/home-manager;
+      sharedModules = [ inputs.rex.homeManagerModules.default ] ++ (nixFiles ../platforms/home-manager);
       # Use the system-level nixpkgs instead of Home Manager's
       useGlobalPkgs = lib.mkDefault true;
       # Install packages to /etc/profiles instead of ~/.nix-profile, useful when
@@ -137,6 +137,7 @@ lib
     inputs.home-manager.lib.homeManagerConfiguration {
       pkgs = pkgsBySystem.${system};
       modules = [
+        inputs.rex.homeManagerModules.default
         { imports = (nixFiles ../platforms/home-manager); }
         module
       ];
@@ -160,6 +161,7 @@ lib
         inputs.nix-index-database.nixosModules.default
         inputs.disko.nixosModules.disko
         inputs.api.nixosModules.default
+        inputs.rex.nixosModules.default
         inputs.wsl.nixosModules.wsl
         { imports = (nixFiles ../platforms/nixos); }
         (builtins.removeAttrs module [ "home-manager" ])
@@ -225,6 +227,7 @@ lib
         inputs.nix-index-database.nixosModules.default
         inputs.disko.nixosModules.disko
         inputs.api.nixosModules.default
+        inputs.rex.nixosModules.default
         inputs.wsl.nixosModules.wsl
         {
           imports = (nixFiles ../platforms/nixos) ++ (nixFiles ../platforms/generators);

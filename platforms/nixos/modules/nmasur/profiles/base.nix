@@ -25,6 +25,7 @@ in
         nix.enable = lib.mkDefault true;
         openssh.enable = lib.mkDefault true;
         prometheus-exporters.enable = lib.mkDefault true;
+        rex.enable = lib.mkDefault true;
         vmagent.enable = lib.mkDefault true;
       };
     };

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12: add rex server NixOS module and preset
+
+- **`flake.nix` / `flake.lock`**: Added `rex` flake input (`https://pkgs.superlogical.com/rex/nix/stable.tar.gz`) following `nixpkgs`.
+- **`lib/default.nix`**: Imported `inputs.rex.nixosModules.default` in `buildNixos` and `generateImage`, and `inputs.rex.homeManagerModules.default` in `buildHome` and `homeModule`.
+- **`platforms/nixos/modules/nmasur/presets/services/rex.nix`**: Created `nmasur.presets.services.rex` preset enabling the shared server (`services.rex.enable = true`), adding the primary user to the `rex` group, and configuring a login shell (`fish`/`bash`) on `users.users.rex` so terminals started by the system `rex` account do not exit immediately under NixOS's default `nologin` shell for system users.
+- **`platforms/nixos/modules/nmasur/profiles/base.nix`**: Enabled `nmasur.presets.services.rex.enable` by default across NixOS hosts.
+
 ## 2026-11-18: fix starship jj timeout warnings (slow watchman client startup)
 
 - **Root cause**: starship's jj modules run `jj` several times per prompt, each snapshotting the working copy. With `fsmonitor.backend = "watchman"`, jj's watchman client resolves the socket by running `watchman get-sockname` on every command, and the watchman CLI takes ~110ms just to start (even `watchman --help`). The server itself answers in ~0.4ms. In `platform-api` this made `jj log -r @` take ~140ms (vs ~30ms with no fsmonitor), and parallel jj modules contending for the working-copy lock pushed prompts past starship's 500ms default, logging `Executing command "jj" timed out`.
