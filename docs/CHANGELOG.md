@@ -453,3 +453,7 @@
   auto-start failed with "Please specify the session to attach to". Ghostty
   still launches zellij via `initial-command`, and bash/zsh integration is
   unchanged.
+- Also skip the zellij fish auto-start when `REX_BLOCK` is set. On flame the
+  personal Rex server (auto-started over ssh) lacked the `xterm-rex` terminfo in
+  its `TERMINFO_DIRS`, so its terminals got `TERM=xterm-256color` and the
+  `TERM`-only guard never matched.

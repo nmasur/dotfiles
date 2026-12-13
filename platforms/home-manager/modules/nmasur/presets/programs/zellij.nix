@@ -112,11 +112,13 @@ in
       };
     };
 
-    # Same as the home-manager fish integration, but skipped inside Rex
-    # (TERM=xterm-rex), which is already a multiplexer; nesting zellij in it
-    # just fails with "Please specify the session to attach to".
+    # Same as the home-manager fish integration, but skipped inside Rex, which
+    # is already a multiplexer; nesting zellij in it just fails with "Please
+    # specify the session to attach to". Rex terminals export REX_BLOCK. TERM
+    # is also checked, but only as a fallback: a Rex server that can't find the
+    # xterm-rex terminfo (e.g. one auto-started over ssh) uses xterm-256color.
     programs.fish.interactiveShellInit = lib.mkIf config.programs.zellij.enable ''
-      if test "$TERM" != "dumb"; and test "$TERM" != "xterm-rex"
+      if test "$TERM" != "dumb"; and test "$TERM" != "xterm-rex"; and not set -q REX_BLOCK
           eval (${lib.getExe config.programs.zellij.finalPackage} setup --generate-auto-start fish | string collect)
       end
     '';
