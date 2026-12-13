@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13: bind alt-shift-j to a floating jjui pane in Rex
+
+- **`platforms/home-manager/modules/nmasur/presets/programs/rex.nix`**: Set `programs.rex.config` to write `~/.config/rex/init.lua` with a `jjui_float` action bound to `alt+shift+j`. It opens `jjui` directly (`shell = "none"`, absolute store path) in a floating layer covering 98% of the window, mirroring the zellij binding. Untested: the pane's starting directory may need to be set from the focused block's cwd.
+
 ## 2026-12-12: include default ETM MACs and hmac-sha2-256 in OpenSSH preset
 
 - **`platforms/nixos/modules/nmasur/presets/services/openssh.nix` / `platforms/nixos/modules/nmasur/presets/services/cloudflared.nix`**: Moved `services.openssh.settings.Macs` from `cloudflared.nix` into `openssh.nix` and expanded it to include NixOS's recommended ETM MACs (`hmac-sha2-512-etm@openssh.com`, `hmac-sha2-256-etm@openssh.com`, `umac-128-etm@openssh.com`) along with `hmac-sha2-512` (for Cloudflare Tunnel browser SSH) and `hmac-sha2-256` (for iOS SwiftNIO SSH clients such as the Rex app). Previously, setting `Macs = [ "hmac-sha2-512" ]` in `cloudflared.nix` overrode the option default rather than merging with it, leaving `hmac-sha2-512` as the only accepted MAC.
