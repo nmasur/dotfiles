@@ -216,6 +216,7 @@ All client secrets should be encrypted with `agenix` under the respective servic
     settings = {
       OIDC_AUTH_ENABLED = "true";
       OIDC_SIGNUP_ENABLED = "true";
+      OIDC_REMEMBER_ME = "true";
       OIDC_CONFIGURATION_URL = "https://${hostnames.auth}/.well-known/openid-configuration";
       OIDC_CLIENT_ID = "040925ed-b39e-4442-b8e8-369c948c0cd2";
       OIDC_PROVIDER_NAME = "Pocket ID";

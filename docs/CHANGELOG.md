@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13: enable OIDC_REMEMBER_ME for Mealie
+
+- **`platforms/nixos/modules/nmasur/presets/services/mealie/mealie.nix`**: Added `OIDC_REMEMBER_ME = "true";` to `services.mealie.settings` so OIDC logins issue a persistent `mealie.access_token` cookie with `Max-Age` matching `TOKEN_TIME` (7200 hours / 300 days) instead of a session-only cookie. Also updated the Mealie snippet in `docs/oidc-services.md`.
+
 ## 2026-12-13: bind alt-shift-j to a floating jjui pane in Rex
 
 - **`platforms/home-manager/modules/nmasur/presets/programs/rex.nix`**: Set `programs.rex.config` to write `~/.config/rex/init.lua` with a `jjui_float` action bound to `alt+shift+j`. It opens `jjui` directly (`shell = "none"`, absolute store path) in a floating layer covering 98% of the window, mirroring the zellij binding. Untested: the pane's starting directory may need to be set from the focused block's cwd.
