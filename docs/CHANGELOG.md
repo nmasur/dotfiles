@@ -461,3 +461,10 @@
   personal Rex server (auto-started over ssh) lacked the `xterm-rex` terminfo in
   its `TERMINFO_DIRS`, so its terminals got `TERM=xterm-256color` and the
   `TERM`-only guard never matched.
+
+## 2026-12-13
+
+- Hammerspoon Launcher spoon: the `return` key now launches/focuses
+  `/Applications/Rex.app` (Homebrew cask) instead of Ghostty. The Ghostty line is
+  kept as a comment so the `@ghostty@` substitution in `hammerspoon/default.nix`
+  stays used.
