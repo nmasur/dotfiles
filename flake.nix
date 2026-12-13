@@ -192,12 +192,28 @@
         ) hosts
       ) lib.hosts;
 
+      # { system = { name = module; }; } -> { name = homeConfiguration; }
+      buildHomes =
+        modulesBySystem:
+        flattenAttrset (
+          builtins.mapAttrs (
+            system: hosts:
+            builtins.mapAttrs (
+              name: module:
+              lib.buildHome {
+                inherit system module;
+                specialArgs = { inherit hostnames; };
+              }
+            ) hosts
+          ) modulesBySystem
+        );
+
       # Disk formatting, only used once
       diskoConfigurations = {
         root = import ./hosts/x86_64-linux/swan/root.nix;
       };
 
-      awsOnlyHosts = [ "arrow" ];
+      awsOnlyHosts = [ ];
 
       generators = builtins.mapAttrs (
         # x86_64-linux = { arrow = ...; swan = ...; }
@@ -261,18 +277,10 @@
         ) lib.darwinHosts
       );
 
-      homeConfigurations = flattenAttrset (
-        builtins.mapAttrs (
-          system: hosts:
-          builtins.mapAttrs (
-            name: module:
-            lib.buildHome {
-              inherit system module;
-              specialArgs = { inherit hostnames; };
-            }
-          ) hosts
-        ) homeModules
-      );
+      homeConfigurations =
+        buildHomes homeModules
+        # Standalone home-manager hosts for non-NixOS machines (see homes/)
+        // buildHomes lib.homeHosts;
 
       # packages =
       #   lib.forSystems lib.linuxSystems (

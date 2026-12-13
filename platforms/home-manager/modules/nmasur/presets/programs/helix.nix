@@ -1,5 +1,6 @@
 {
   config,
+  options,
   pkgs,
   lib,
   ...
@@ -67,7 +68,10 @@ in
 
 {
 
-  options.nmasur.presets.programs.helix.enable = lib.mkEnableOption "Helix text editor";
+  options.nmasur.presets.programs.helix = {
+    enable = lib.mkEnableOption "Helix text editor";
+    minimal = lib.mkEnableOption "Helix without language servers or external formatters (smaller closure, fewer builds)";
+  };
 
   config = lib.mkIf cfg.enable {
 
@@ -96,7 +100,7 @@ in
 
       package = pkgs.helix; # pkgs.evil-helix
 
-      languages = {
+      languages = lib.mkIf (!cfg.minimal) {
 
         language-server.nixd = {
           command = "${pkgs.nixd}/bin/nixd";
@@ -737,7 +741,8 @@ in
       "text/markdown" = lib.mkBefore [ "Helix.desktop" ];
     };
 
-    home.packages = [
+    # Only possible when a GUI terminal has been set (e.g. by ghostty)
+    home.packages = lib.mkIf options.nmasur.presets.services.i3.terminal.isDefined [
       (pkgs.writers.writeDashBin "xterm" ''${lib.getExe config.nmasur.presets.services.i3.terminal} +new-window --command"$@" '')
     ];
 

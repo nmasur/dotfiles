@@ -46,24 +46,33 @@ in
                 end)
               end
             end
+            -- ctx.server is set when the session lives on another server. The
+            -- Mac's store path doesn't exist there, so run plain jjui through
+            -- that host's login shell (non-interactive) to get its own PATH.
+            local options
+            if ctx.server then
+              options = { cwd = cwd, command = { "jjui" } }
+            else
+              options = {
+                shell = "none",
+                cwd = cwd,
+                command = { "${lib.getExe pkgs.jjui}" },
+                -- jjui shells out to jj (and git, watchman, diff tools), which
+                -- aren't on the server's PATH when no shell runs.
+                path_prepend = {
+                  "${config.home.homeDirectory}/.nix-profile/bin",
+                  "/etc/profiles/per-user/${config.nmasur.settings.username}/bin",
+                  "/usr/bin",
+                },
+              }
+            end
+            options.exit = { on_completion = true }
             local _, err = rex.session.new_layer{
               bounds = { 0.01, 0.01, 0.98, 0.98 },
               focus  = true,
               layout = rex.layout.block{
                 flavor  = "com.superlogical.terminal.shell",
-                options = {
-                  shell   = "none",
-                  cwd     = cwd,
-                  command = { "${lib.getExe pkgs.jjui}" },
-                  -- jjui shells out to jj (and git, watchman, diff tools), which
-                  -- aren't on the server's PATH when no shell runs.
-                  path_prepend = {
-                    "${config.home.homeDirectory}/.nix-profile/bin",
-                    "/etc/profiles/per-user/${config.nmasur.settings.username}/bin",
-                    "/usr/bin",
-                  },
-                  exit    = { on_completion = true },
-                },
+                options = options,
               },
             }
             if err ~= nil then error(err, 0) end

@@ -93,6 +93,17 @@ lib
   # { x86_64-linux = { tempest = { settings = ...; }; }; };
   hosts = forAllSystems (system: defaultFilesToAttrset ../hosts/${system});
 
+  # Home-manager-only hosts (non-NixOS Linux with Nix installed), where each
+  # default.nix is a home-manager module rather than a system module.
+  # { aarch64-linux = { arrow = { nmasur = ...; }; }; };
+  homeHosts = forAllSystems (
+    system:
+    let
+      directory = ../homes/${system};
+    in
+    if builtins.pathExists directory then defaultFilesToAttrset directory else { }
+  );
+
   linuxHosts = lib.filterAttrs (name: value: builtins.elem name linuxSystems) hosts;
   darwinHosts = lib.filterAttrs (name: value: builtins.elem name darwinSystems) hosts;
 
