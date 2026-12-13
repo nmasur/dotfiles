@@ -59,12 +59,13 @@ in
           "/System/Applications/Messages.app"
           "/System/Applications/Mail.app"
           "/Applications/zoom.us.app"
-          "${config.programs.ghostty.package}/Applications/Ghostty.app"
+          # "${config.programs.ghostty.package}/Applications/Ghostty.app"
           # Discord comes from Homebrew on macOS: the nixpkgs bundle is
           # modified in place, breaking its notarization seal, so macOS 26+
           # refuses to launch it ("damaged"). See presets/programs/homebrew.nix.
           "/Applications/Discord.app"
           "${pkgs.obsidian}/Applications/Obsidian.app"
+          "/Applications/Rex.app"
         ];
       };
     };
