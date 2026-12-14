@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13: arrow Terraform uses S3-native state locking
+
+- **`deploy/aws-arrow/main.tf`**: Replaced the `dynamodb_table` lock with `use_lockfile = true` (Terraform >= 1.10), so the stack can be deployed to accounts that don't have a `terraform-state-lock` table. Bucket and key are still passed at `terraform init` with `-backend-config`.
+- First launched in the maestro-dev account (751880654730), with state at `s3://tfstate-751880654730-us-east-1-an/personal/noah/arrow/terraform.tfstate`.
+
 ## 2026-12-13: arrow becomes a home-manager-only Graviton host on Amazon Linux 2023
 
 - **`homes/` + `lib/default.nix` + `flake.nix`**: New `homes/<system>/<name>/default.nix` directory for standalone home-manager hosts on non-NixOS Linux. `lib.homeHosts` imports them and `flake.nix` merges them into `homeConfigurations`.
