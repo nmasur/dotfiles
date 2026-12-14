@@ -14,8 +14,9 @@ resource "aws_instance" "instance" {
   vpc_security_group_ids = [aws_security_group.instance.id]
 
   user_data = templatefile("${path.module}/bootstrap.sh", {
-    username = var.username
-    flake    = var.flake
+    username        = var.username
+    flake           = var.flake
+    authorized_keys = join("\n", var.ssh_public_keys)
   })
 
   # Re-running the bootstrap means a fresh instance; keep the existing one

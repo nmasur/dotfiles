@@ -20,6 +20,15 @@ fi
 echo "$USERNAME ALL=(ALL) NOPASSWD:ALL" >"/etc/sudoers.d/90-$USERNAME"
 chmod 0440 "/etc/sudoers.d/90-$USERNAME"
 
+# Permanent SSH keys (in addition to the temporary key the SSM proxy adds)
+USER_HOME="$(getent passwd "$USERNAME" | cut -d: -f6)"
+install -d -m 0700 -o "$USERNAME" -g "$USERNAME" "$USER_HOME/.ssh"
+cat >"$USER_HOME/.ssh/authorized_keys" <<'KEYS'
+${authorized_keys}
+KEYS
+chown "$USERNAME:$USERNAME" "$USER_HOME/.ssh/authorized_keys"
+chmod 0600 "$USER_HOME/.ssh/authorized_keys"
+
 # Nix (Determinate installer: multi-user daemon, flakes enabled)
 if [ ! -e /nix/var/nix/profiles/default/bin/nix ]; then
   curl --proto '=https' --tlsv1.2 -sSfL https://install.determinate.systems/nix |

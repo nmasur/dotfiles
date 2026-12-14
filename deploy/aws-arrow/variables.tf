@@ -17,6 +17,14 @@ variable "username" {
   default     = "noah"
 }
 
+variable "ssh_public_keys" {
+  type        = list(string)
+  description = "Public SSH keys written to the user's authorized_keys"
+  default = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB+AbmjGEwITk5CK9y7+Rg27Fokgj9QEjgc9wST6MA3s personal",
+  ]
+}
+
 variable "flake" {
   type        = string
   description = "Flake reference for the home-manager configuration"
