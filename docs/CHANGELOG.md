@@ -486,3 +486,8 @@
   `/Applications/Rex.app` (Homebrew cask) instead of Ghostty. The Ghostty line is
   kept as a comment so the `@ghostty@` substitution in `hammerspoon/default.nix`
   stays used.
+
+- Rex: added an `alt+shift+w` `gh_run_watch` action (split pane running
+  `gh run watch`, wrapped in `noti` when enabled), mirroring the zellij binding.
+  Factored the focused-pane cwd and PATH handling into helpers shared with
+  `jjui_float`.
