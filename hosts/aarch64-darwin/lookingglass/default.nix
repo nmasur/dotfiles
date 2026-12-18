@@ -49,7 +49,7 @@ rec {
     nmasur.presets.services.mbsync.user = "noah";
     nmasur.presets.programs.git-work.work = {
       name = "Noah-Masur_1701";
-      email = "${nmasur.settings.username}@take2games.com";
+      domain = "take2games.com";
     };
     home.stateVersion = "23.05";
   };

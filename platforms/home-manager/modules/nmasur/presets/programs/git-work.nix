@@ -17,9 +17,18 @@ in
         type = lib.types.str;
         description = "Name to use for work git commits";
       };
+      domain = lib.mkOption {
+        type = lib.types.str;
+        description = "Email domain used to build the default work email";
+      };
       email = lib.mkOption {
         type = lib.types.str;
         description = "Email to use for work git commits";
+        default =
+          let
+            localPart = lib.replaceStrings [ " " ] [ "." ] (lib.toLower config.nmasur.settings.fullName);
+          in
+          "${localPart}@${cfg.work.domain}";
       };
     };
     personal = {

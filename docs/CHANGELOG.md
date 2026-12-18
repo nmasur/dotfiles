@@ -9,6 +9,11 @@
 
 - **`platforms/nixos/modules/nmasur/services/filebrowser.nix`**: Pass `--config /etc/filebrowser/.filebrowser.json` explicitly in `ExecStart`. Previously, running without `--config` caused Filebrowser to fall back to searching `$HOME`, which triggered `go-homedir` to run `getent passwd <uid>`. Under `DynamicUser = true`, dynamic user resolution failed during switch activations when systemd and NSS/nscd were reloading, exiting with status 2. Also removed `RestartPreventExitStatus = 1` so systemd retries on transient startup failures, and removed the now unnecessary `path = [ pkgs.getent ]` workaround.
 
+## 2026-12-18: work git email derived from full name
+
+- **`presets/programs/git-work.nix`**: Added `work.domain`; `work.email` now defaults to `<fullName lowercased, spaces to dots>@<domain>`. Previously hosts built it from `settings.username`, which gave `noah@` on Linux (username `noah`) instead of `noah.masur@` as on the Mac.
+- **arrow, lookingglass**: Now set only `work.domain = "take2games.com"`. The local part is not written in the repo.
+
 ## 2026-12-13: arrow Terraform uses S3-native state locking
 
 - **`deploy/aws-arrow/main.tf`**: Replaced the `dynamodb_table` lock with `use_lockfile = true` (Terraform >= 1.10), so the stack can be deployed to accounts that don't have a `terraform-state-lock` table. Bucket and key are still passed at `terraform init` with `-backend-config`.
