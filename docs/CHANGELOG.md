@@ -491,3 +491,8 @@
   `gh run watch`, wrapped in `noti` when enabled), mirroring the zellij binding.
   Factored the focused-pane cwd and PATH handling into helpers shared with
   `jjui_float`.
+
+## 2026-12-18
+
+- Rex: moved "Go to Directory" (`pane.go_to_directory`) from `cmd+shift+g` to
+  `alt+shift+p`, unbinding the default so `cmd+shift+g` is free for Gitify.

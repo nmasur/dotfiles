@@ -125,6 +125,11 @@ in
         }
 
         rex.bind("alt+shift+j", "jjui_float")
+
+        -- Go to Directory moves from Cmd-Shift-G (default) to Alt-Shift-P,
+        -- freeing Cmd-Shift-G for Gitify.
+        rex.unbind("cmd+shift+g", "pane.go_to_directory")
+        rex.bind("alt+shift+p", "pane.go_to_directory")
       '';
     };
   };
