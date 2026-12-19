@@ -1,4 +1,5 @@
 {
+  lib,
   runtimeShell,
   python313,
   python313Packages,
@@ -92,10 +93,24 @@ let
       # clevercsv's test_encoding_chardet is nondeterministic (chardet
       # returns None instead of ISO-8859-1/KOI8-R on some platforms),
       # breaking the build. Skip its test suite.
-      clevercsv = pyprev.clevercsv.overridePythonAttrs (_old: {
-        doCheck = false;
-        doInstallCheck = false;
-      });
+      # nixpkgs marks clevercsv broken when built against default chardet >= 6;
+      # guard the override so future nixpkgs updates (either wiring chardet_5
+      # into clevercsv directly or updating clevercsv for chardet 6) keep working.
+      clevercsv =
+        (
+          if
+            (pyprev.clevercsv.meta.broken or false)
+            && (lib.functionArgs pyprev.clevercsv.override) ? chardet
+            && pyfinal ? chardet_5
+          then
+            pyprev.clevercsv.override { chardet = pyfinal.chardet_5; }
+          else
+            pyprev.clevercsv
+        ).overridePythonAttrs
+          (_old: {
+            doCheck = false;
+            doInstallCheck = false;
+          });
     };
   };
 

@@ -500,3 +500,10 @@
 ## 2026-12-19
 
 - macOS: Tailscale client for connecting outbound to Rex remotes, via nix-darwin `services.tailscale` (new preset `nmasur.presets.services.tailscale`, enabled on lookingglass). First tried the `tailscale-app` Homebrew cask, but the GUI app's network system extension is forbidden by the work Mac's MDM policy (`OSSystemExtensionErrorForbiddenBySystemPolicy`), and its `/usr/local/bin/tailscale` wrapper hung `tailscale completion fish`, freezing fish. Cask removed; the `tailscaled` daemon needs no system extension. Sign in once with `sudo tailscale up`.
+
+## 2026-12-20
+
+- **`pkgs/mathesar/package.nix`**: Fixed `flame` build failure (`python3.13-clevercsv-0.8.5` marked broken in nixpkgs when built against default `chardet >= 6`). Overrode `clevercsv` in mathesar's Python package set with `chardet = pyfinal.chardet_5`, guarded by `meta.broken`, `(lib.functionArgs pyprev.clevercsv.override) ? chardet`, and `pyfinal ? chardet_5` so future nixpkgs changes (wiring `chardet_5` directly or updating `clevercsv` for `chardet` 6) don't break evaluation.
+- **`platforms/nixos/modules/nmasur/presets/services/stalwart.nix`**: Set `services.stalwart.package = pkgs.stalwart_0_15` while `pkgs.stalwart` is a `warnAlias` in nixpkgs (0.16+ replaced `webadmin` with `webui` and is not yet supported by `services.stalwart`), falling back to `pkgs.stalwart` once a real by-name `stalwart` package is restored.
+- **`platforms/nixos/modules/nmasur/presets/services/hister.nix`**: Migrated `services.hister` to `services.nogon` following the upstream rename (`stateVersion < "27.11"` preserves the existing `hister` user/group and `/var/lib/hister` state directory).
+

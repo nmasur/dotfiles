@@ -22,7 +22,7 @@ in
 
   config = lib.mkIf cfg.enable {
 
-    services.hister = {
+    services.nogon = {
       enable = true;
       port = cfg.port;
       settings = {
@@ -36,7 +36,7 @@ in
     };
 
     # Adding new users:
-    # sudo -u hister hister --config /run/hister/config.yml create-user <username> --admin
+    # sudo -u hister nogon --config /run/nogon/config.yml create-user <username> --admin
 
     # Allow web traffic to Caddy
     nmasur.presets.services.caddy.routes = [

@@ -1,7 +1,12 @@
 # Stalwart is a self-hosted email service, but in my case I want to use it as a
 # vCard contacts database server and ignore the email component.
 
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   inherit (config.nmasur.settings) hostnames;
@@ -23,6 +28,14 @@ in
 
     services.stalwart = {
       enable = true;
+      # Avoid the `pkgs.stalwart` warnAlias while `services.stalwart` still
+      # requires 0.15.x (`webadmin` was replaced by `webui` in 0.16+). Fall back
+      # to `pkgs.stalwart` once nixpkgs restores a real by-name `stalwart` package.
+      package =
+        if pkgs ? stalwart_0_15 && !(builtins.pathExists (pkgs.path + "/pkgs/by-name/st/stalwart")) then
+          pkgs.stalwart_0_15
+        else
+          pkgs.stalwart;
       settings = {
         server.listener.http = {
           bind = [ "127.0.0.1:${builtins.toString cfg.port}" ];
