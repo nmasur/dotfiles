@@ -27,6 +27,10 @@ rec {
     certFile = "/etc/ssl/corp-ca/CorpCA.pem";
   };
 
+  # Tailscale client for outbound connections to Rex remotes. Uses the tailscaled
+  # daemon rather than the GUI app, whose system extension is blocked by MDM.
+  nmasur.presets.services.tailscale.enable = true;
+
   home-manager.users."Noah.Masur" = {
     nmasur.settings = {
       username = nmasur.settings.username;

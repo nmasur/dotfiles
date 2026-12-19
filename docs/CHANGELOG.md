@@ -496,3 +496,7 @@
 
 - Rex: moved "Go to Directory" (`pane.go_to_directory`) from `cmd+shift+g` to
   `alt+shift+p`, unbinding the default so `cmd+shift+g` is free for Gitify.
+
+## 2026-12-19
+
+- macOS: Tailscale client for connecting outbound to Rex remotes, via nix-darwin `services.tailscale` (new preset `nmasur.presets.services.tailscale`, enabled on lookingglass). First tried the `tailscale-app` Homebrew cask, but the GUI app's network system extension is forbidden by the work Mac's MDM policy (`OSSystemExtensionErrorForbiddenBySystemPolicy`), and its `/usr/local/bin/tailscale` wrapper hung `tailscale completion fish`, freezing fish. Cask removed; the `tailscaled` daemon needs no system extension. Sign in once with `sudo tailscale up`.
