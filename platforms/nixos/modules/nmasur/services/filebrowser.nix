@@ -45,16 +45,14 @@ in
       startLimitIntervalSec = 14400;
       startLimitBurst = 10;
       serviceConfig = {
-        ExecStart = "${pkgs.filebrowser}/bin/filebrowser";
+        ExecStart = "${pkgs.filebrowser}/bin/filebrowser --config /etc/filebrowser/.filebrowser.json";
         DynamicUser = true;
         Group = "shared";
         ReadWritePaths = [ dataDir ];
         StateDirectory = [ "filebrowser" ];
         Restart = "on-failure";
-        RestartPreventExitStatus = 1;
         RestartSec = "5s";
       };
-      path = [ pkgs.getent ]; # Fix: getent not found in $PATH
     };
 
   };

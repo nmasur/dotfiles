@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19: fix filebrowser startup race condition on system switch
+
+- **`platforms/nixos/modules/nmasur/services/filebrowser.nix`**: Pass `--config /etc/filebrowser/.filebrowser.json` explicitly in `ExecStart`. Previously, running without `--config` caused Filebrowser to fall back to searching `$HOME`, which triggered `go-homedir` to run `getent passwd <uid>`. Under `DynamicUser = true`, dynamic user resolution failed during switch activations when systemd and NSS/nscd were reloading, exiting with status 2. Also removed `RestartPreventExitStatus = 1` so systemd retries on transient startup failures, and removed the now unnecessary `path = [ pkgs.getent ]` workaround.
+
 ## 2026-12-13: arrow Terraform uses S3-native state locking
 
 - **`deploy/aws-arrow/main.tf`**: Replaced the `dynamodb_table` lock with `use_lockfile = true` (Terraform >= 1.10), so the stack can be deployed to accounts that don't have a `terraform-state-lock` table. Bucket and key are still passed at `terraform init` with `-backend-config`.
