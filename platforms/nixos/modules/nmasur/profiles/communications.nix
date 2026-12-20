@@ -42,6 +42,7 @@ in
         caddy.enable = lib.mkDefault true;
         cloudflare.enable = lib.mkDefault true;
         cloudflared.enable = lib.mkDefault true;
+        delivr.enable = lib.mkDefault true;
         gitea.enable = lib.mkDefault true;
         grafana.enable = lib.mkDefault true;
         hister.enable = lib.mkDefault true;

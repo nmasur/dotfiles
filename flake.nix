@@ -180,6 +180,7 @@
           stream = "stream.${baseName}";
           transmission = "transmission.${baseName}";
           valheim = "valheim.${baseName}";
+          webmail = "mail.${baseName}";
         };
 
       lib = import ./lib inputs;
