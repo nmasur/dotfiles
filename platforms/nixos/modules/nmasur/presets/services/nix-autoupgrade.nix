@@ -15,8 +15,8 @@ in
     enable = lib.mkEnableOption "Nix auto upgrade";
     repo = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
-      description = "Git URL of the flake repository to use for upgrades";
-      default = "git@github.com:nmasur/dotfiles";
+      description = "Flake URL of the repository to use for upgrades";
+      default = "github:nmasur/dotfiles";
     };
   };
 
@@ -26,7 +26,7 @@ in
     system.autoUpgrade = {
       enable = true;
       dates = "09:33";
-      flake = "git+ssh://${cfg.repo}";
+      flake = cfg.repo;
       randomizedDelaySec = "25min";
       operation = "switch";
       allowReboot = true;
