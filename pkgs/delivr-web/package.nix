@@ -85,6 +85,16 @@ stdenv.mkDerivation (finalAttrs: {
     CI = "1";
   };
 
+  postPatch = ''
+    # Allow usernames as short as 1 character (upstream requires at least 5)
+    substituteInPlace app/api-client/zod.gen.ts \
+      --replace-fail 'z.string().min(5).max(40).regex(/^(?!.*[.-]{2})(?!.*--)(?!.*\.\.)[a-z0-9](?:[a-z0-9._-]{3,38}[a-z0-9_])?$/)' 'z.string().min(1).max(40).regex(/^(?!.*[.-]{2})(?!.*--)(?!.*\.\.)[a-z0-9](?:[a-z0-9._-]{0,38}[a-z0-9_])?$/)'
+    substituteInPlace "app/pages/(app)/settings/index.vue" \
+      --replace-fail ".min(5, 'Must be at least 5 characters')" ".min(1, 'Must be at least 1 character')"
+    substituteInPlace app/pages/auth/signup.vue \
+      --replace-fail '.min(5, "Must be at least 5 characters")' '.min(1, "Must be at least 1 character")'
+  '';
+
   configurePhase = ''
     runHook preConfigure
 

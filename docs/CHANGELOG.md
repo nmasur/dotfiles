@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20: relax Delivr minimum username length to 1 character
+
+- **`pkgs/delivr-api/package.nix`**: Patched `src/api/utils/shared-models/accountData.ts` via `postPatch` to lower the `UserDataPolicys.Username` minimum length from 5 to 1 character and update the username regex quantifier from `{3,38}` to `{0,38}` so 1–4 character usernames validate cleanly.
+- **`pkgs/delivr-web/package.nix`**: Patched `app/api-client/zod.gen.ts`, `app/pages/(app)/settings/index.vue`, and `app/pages/auth/signup.vue` via `postPatch` to match the 1-character minimum username length and updated regex on the frontend.
+
 ## 2026-12-19: fix filebrowser startup race condition on system switch
 
 - **`platforms/nixos/modules/nmasur/services/filebrowser.nix`**: Pass `--config /etc/filebrowser/.filebrowser.json` explicitly in `ExecStart`. Previously, running without `--config` caused Filebrowser to fall back to searching `$HOME`, which triggered `go-homedir` to run `getent passwd <uid>`. Under `DynamicUser = true`, dynamic user resolution failed during switch activations when systemd and NSS/nscd were reloading, exiting with status 2. Also removed `RestartPreventExitStatus = 1` so systemd retries on transient startup failures, and removed the now unnecessary `path = [ pkgs.getent ]` workaround.

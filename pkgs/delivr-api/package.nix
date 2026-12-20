@@ -78,6 +78,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     makeBinaryWrapper
   ];
 
+  postPatch = ''
+    # Allow usernames as short as 1 character (upstream requires at least 5)
+    substituteInPlace src/api/utils/shared-models/accountData.ts \
+      --replace-fail ".min(5, 'Must be at least 5 characters')" ".min(1, 'Must be at least 1 character')" \
+      --replace-fail '/^(?!.*[.-]{2})(?!.*--)(?!.*\.\.)[a-z0-9](?:[a-z0-9._-]{3,38}[a-z0-9_])?$/' '/^(?!.*[.-]{2})(?!.*--)(?!.*\.\.)[a-z0-9](?:[a-z0-9._-]{0,38}[a-z0-9_])?$/'
+  '';
+
   dontConfigure = true;
   dontBuild = true;
 
