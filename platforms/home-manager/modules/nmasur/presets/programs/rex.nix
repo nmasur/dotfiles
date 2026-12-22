@@ -86,6 +86,8 @@ in
               { ${ghRunWatchCommand} },
               { "gh", "run", "watch" }
             )
+            -- Keep the pane open after the run finishes so the result is readable.
+            options.exit = { on_completion = false }
             local _, err = rex.session.new_split{
               anchor_id = ctx.block_id,
               direction = "horizontal",
