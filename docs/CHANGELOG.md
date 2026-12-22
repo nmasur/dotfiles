@@ -527,3 +527,5 @@
 
 
 
+
+- llm-development: replaced `pkgs.pi-coding-agent` with `programs.pi-coding-agent` and added extensions (billion-context, pi-mcp-adapter, pi-subagents, pi-web-access, pi-claude-bridge, @juicesharp/rpiv-ask-user-question; disabled built-in MCP).
