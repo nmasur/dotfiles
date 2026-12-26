@@ -33,7 +33,7 @@ in
         "npm:pi-mcp-adapter"
         "npm:pi-subagents"
         "npm:pi-web-access"
-        "npm:pi-claude-bridge"
+        # "npm:pi-claude-bridge"
         "npm:@juicesharp/rpiv-ask-user-question"
       ];
     };
